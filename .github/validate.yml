@@ -1,0 +1,14 @@
+name: Validate files
+on: push
+jobs:
+  validate-file:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: get-repo-code
+        uses: actions/checkouts@v4
+      - name: validate HTML file
+        run: test -f index.html || echo "index.html file is missing"
+      - name: validate JS file
+        run: test -f script.js || echo "script.js file is missing"
+        
