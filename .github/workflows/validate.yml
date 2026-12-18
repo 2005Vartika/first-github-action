@@ -6,7 +6,7 @@ jobs:
 
     steps:
       - name: get-repo-code
-        uses: actions/checkouts@v4
+        uses: actions/checkout@v4
       - name: validate HTML file
         run: test -f index.html || echo "index.html file is missing"
       - name: validate JS file
