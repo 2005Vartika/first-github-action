@@ -1,0 +1,14 @@
+name: Job Level Condition
+
+on:
+  push:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    if: github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deployment
+        run: echo "Deploying application..."
