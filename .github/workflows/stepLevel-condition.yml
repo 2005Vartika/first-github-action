@@ -1,7 +1,8 @@
 name: Step Level Condition
 
 on:
-  push:
+  #push:
+   workflow_dispatch:
 
 jobs:
   build:

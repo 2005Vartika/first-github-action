@@ -1,0 +1,28 @@
+name: Status Check Example
+
+on:
+  push:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Run test
+        run: echo "Running tests..."
+
+      - name: Success message
+        if: success()
+        run: echo "Tests passed!"
+
+      - name: Failure message
+        if: failure()
+        run: echo "Tests failed!"
+
+      - name: Cleanup
+        if: always()
+        run: echo "Cleaning temporary files..."
+
+      - name: Cancellation message
+        if: cancelled()
+        run: echo "Workflow was cancelled"

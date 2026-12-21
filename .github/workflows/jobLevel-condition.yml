@@ -1,7 +1,8 @@
 name: Job Level Condition
 
 on:
-  push:
+  #push:
+   workflow_dispatch:
 
 jobs:
   deploy:

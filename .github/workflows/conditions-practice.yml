@@ -1,0 +1,44 @@
+
+name: Conditions Practice
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate Project Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Check HTML and JavaScript Files
+        run: |
+          test -f index.html
+          test -f script.js
+          echo "Required files found!"
+
+      - name: Success Message
+        if: success()
+        run: echo "Validation completed successfully!"
+
+      - name: Failure Message
+        if: failure()
+        run: echo "Validation failed! Check your files."
+
+      - name: Cleanup
+        if: always()
+        run: echo "Cleanup completed!"
+
+  deploy:
+    name: Deployment Simulation
+    needs: validate
+    runs-on: ubuntu-latest
+
+    if: github.ref_name == 'main' && needs.validate.result == 'success'
+
+    steps:
+      - name: Simulate Deployment
+        run: echo "Application is ready for deployment!"
